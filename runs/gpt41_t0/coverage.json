@@ -1,0 +1,29 @@
+{
+  "samples": 500,
+  "fetch_status": {
+    "ok": 398,
+    "version-mismatch": 4,
+    "no-file": 66,
+    "no-commit": 32
+  },
+  "context_status": {
+    "ok": 335,
+    "empty": 63,
+    "no-source": 102
+  },
+  "with_context": 335,
+  "with_findings": 234,
+  "with_findings_vulnerable": 118,
+  "with_findings_patched": 116,
+  "analysis_scope": {
+    "function": 275,
+    "file": 225
+  },
+  "mean_context_tokens": 408.1,
+  "tools": {
+    "cppcheck": "Cppcheck 2.13.0",
+    "flawfinder": "2.0.20",
+    "semgrep": "1.184.0"
+  },
+  "context_backend": "tree-sitter"
+}

@@ -1,0 +1,20 @@
+{
+  "dropped_too_long": 42,
+  "gt_modified": 217,
+  "gt_insert-only": 143,
+  "dropped_unpairable": 62,
+  "dropped_identical_after_normalisation": 2,
+  "pairs": 360,
+  "source_file": "/content/drive/MyDrive/vulnctx_work/data/primevul_test_paired.jsonl",
+  "records": 870,
+  "selected_pairs": 250,
+  "dev": {
+    "gt_insert-only": 150,
+    "dropped_too_long": 33,
+    "gt_modified": 271,
+    "dropped_unpairable": 48,
+    "dropped_identical_after_normalisation": 2,
+    "pairs": 421,
+    "selected_pairs": 25
+  }
+}

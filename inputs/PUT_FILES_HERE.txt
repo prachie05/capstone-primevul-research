@@ -1,0 +1,9 @@
+Put these 5 files here, copied unchanged from Google Drive (MyDrive/vulnctx_work/):
+
+  manifest.jsonl        from runs/colab_qwen7b/
+  prepared.jsonl        from runs/colab_qwen7b/
+  coverage.json         from runs/colab_qwen7b/
+  sampling_stats.json   from runs/colab_qwen7b/
+  config.yaml           from vulnctx_work/ itself (the 7B config)
+
+Details: README_GPT41MINI.md, step 2.

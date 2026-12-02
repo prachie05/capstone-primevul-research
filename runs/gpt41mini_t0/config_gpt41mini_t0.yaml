@@ -1,0 +1,59 @@
+run_dir: D:\A UNI\SEM 7\vulnctx_gpt_t0\runs\gpt41mini_t0
+data:
+  primevul_file: ''
+  dev_file: ''
+  n_pairs: 250
+  dev_pairs: 50
+  seed: 42
+  strip_comments: true
+  max_func_tokens: 3000
+source:
+  method: auto
+  cache_dir: cache
+  workers: 4
+context:
+  backend: auto
+  max_tokens: 1500
+  priority:
+  - macros
+  - types
+  - globals
+  - callees
+  - callers
+static_analysis:
+  tools:
+  - cppcheck
+  - flawfinder
+  - semgrep
+  semgrep_config: p/c
+  max_findings: 15
+  timeout: 300
+experiment:
+  conditions:
+  - A
+  - B
+  - C
+  - D
+  - Bp
+  - Cs
+  runs: 1
+  workers: 4
+  max_prompt_tokens: 5500
+  max_cost_usd: 999.0
+llm:
+  provider: openai
+  model: gpt-4.1-mini
+  temperature: 0.0
+  max_tokens: 400
+  price_per_mtok_input: 0.4
+  price_per_mtok_output: 1.6
+  base_url: https://api.openai.com/v1
+  api_key_env: OPENAI_API_KEY
+  seed: 1234
+  json_mode: true
+  rpm: 90
+evaluation:
+  invalid_policy: negative
+  bootstrap: 2000
+  seed: 7
+  top_k_lines: 3

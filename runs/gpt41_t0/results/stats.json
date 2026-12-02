@@ -1,0 +1,122 @@
+{
+  "n_samples": 500,
+  "n_pairs": 250,
+  "conditions": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "Bp",
+    "Cs"
+  ],
+  "incomplete_conditions": {},
+  "tests": {
+    "main": [
+      {
+        "comparison": "B vs A",
+        "acc_diff": 0.010000000000000009,
+        "ci_low": -0.014000000000000012,
+        "ci_high": 0.03600000000000003,
+        "treatment_only_correct": 32,
+        "reference_only_correct": 27,
+        "p_mcnemar": 0.6029232012571504,
+        "pc_diff": 0.020000000000000004,
+        "p_mcnemar_pair_correct": 0.359283447265625,
+        "p_mcnemar_holm": 1.0,
+        "p_mcnemar_pair_correct_holm": 0.8613085988909006
+      },
+      {
+        "comparison": "C vs A",
+        "acc_diff": 0.040000000000000036,
+        "ci_low": 0.011949999999999905,
+        "ci_high": 0.06799999999999995,
+        "treatment_only_correct": 69,
+        "reference_only_correct": 49,
+        "p_mcnemar": 0.07983431282819983,
+        "pc_diff": 0.06399999999999999,
+        "p_mcnemar_pair_correct": 0.0070003666914999485,
+        "p_mcnemar_holm": 0.3991715641409992,
+        "p_mcnemar_pair_correct_holm": 0.03500183345749974
+      },
+      {
+        "comparison": "D vs A",
+        "acc_diff": 0.016000000000000014,
+        "ci_low": -0.014000000000000012,
+        "ci_high": 0.04400000000000004,
+        "treatment_only_correct": 70,
+        "reference_only_correct": 62,
+        "p_mcnemar": 0.5425074179193993,
+        "pc_diff": 0.032,
+        "p_mcnemar_pair_correct": 0.21532714972272515,
+        "p_mcnemar_holm": 1.0,
+        "p_mcnemar_pair_correct_holm": 0.8613085988909006
+      },
+      {
+        "comparison": "D vs B",
+        "acc_diff": 0.006000000000000005,
+        "ci_low": -0.02400000000000002,
+        "ci_high": 0.03600000000000003,
+        "treatment_only_correct": 54,
+        "reference_only_correct": 51,
+        "p_mcnemar": 0.8453703188825519,
+        "pc_diff": 0.011999999999999997,
+        "p_mcnemar_pair_correct": 0.7283324808813632,
+        "p_mcnemar_holm": 1.0,
+        "p_mcnemar_pair_correct_holm": 0.8613085988909006
+      },
+      {
+        "comparison": "D vs C",
+        "acc_diff": -0.02400000000000002,
+        "ci_low": -0.05399999999999994,
+        "ci_high": 0.006000000000000005,
+        "treatment_only_correct": 28,
+        "reference_only_correct": 40,
+        "p_mcnemar": 0.1818100545355934,
+        "pc_diff": -0.03199999999999999,
+        "p_mcnemar_pair_correct": 0.2558750795433298,
+        "p_mcnemar_holm": 0.7272402181423736,
+        "p_mcnemar_pair_correct_holm": 0.8613085988909006
+      }
+    ],
+    "controls": [
+      {
+        "comparison": "B vs Bp",
+        "acc_diff": 0.0040000000000000036,
+        "ci_low": -0.020000000000000018,
+        "ci_high": 0.030000000000000027,
+        "treatment_only_correct": 23,
+        "reference_only_correct": 21,
+        "p_mcnemar": 0.880395821280672,
+        "pc_diff": 0.008000000000000007,
+        "p_mcnemar_pair_correct": 0.8145294189453125,
+        "p_mcnemar_holm": 0.880395821280672,
+        "p_mcnemar_pair_correct_holm": 0.8145294189453125
+      },
+      {
+        "comparison": "C vs Cs",
+        "acc_diff": 0.028000000000000025,
+        "ci_low": 0.006000000000000005,
+        "ci_high": 0.051999999999999935,
+        "treatment_only_correct": 32,
+        "reference_only_correct": 18,
+        "p_mcnemar": 0.06490864707227217,
+        "pc_diff": 0.03199999999999999,
+        "p_mcnemar_pair_correct": 0.15158963203430176,
+        "p_mcnemar_holm": 0.12981729414454435,
+        "p_mcnemar_pair_correct_holm": 0.3031792640686035
+      }
+    ]
+  },
+  "interaction": {
+    "interaction_acc": -0.034,
+    "ci_low": -0.074,
+    "ci_high": 0.004049999999999727,
+    "p_bootstrap": 0.1,
+    "explanation": "(D - C) - (B - A) in accuracy: > 0 means context helps more when evidence is present (synergy); < 0 means the two overlap (redundancy).",
+    "D_minus_best_single": -0.02400000000000002,
+    "D_minus_best_single_ci": [
+      -0.05399999999999994,
+      0.006000000000000005
+    ]
+  }
+}

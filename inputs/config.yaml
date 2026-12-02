@@ -1,0 +1,46 @@
+# FREE, LOCAL: Ollama on your own GPU (tested target: RTX 4050 laptop, 6 GB VRAM).
+#   1. install Ollama (https://ollama.com), then:  ollama pull qwen2.5-coder:7b
+#   2. python -m vulnctx check-llm --config config.local.yaml     (speed + JSON check)
+run_dir: runs/colab_qwen7b
+
+data:
+  primevul_file: data/primevul_test_paired.jsonl
+  dev_file: data/primevul_valid_paired.jsonl
+  n_pairs: 250                  # 500 functions; raise to 500 pairs if check-llm shows you have the time
+  dev_pairs: 25
+  seed: 42
+  strip_comments: true
+  max_func_tokens: 2500         # keeps every prompt inside the 8K window below
+
+source: {method: auto, cache_dir: cache, workers: 4, min_source_match: 0.9}
+
+context: {backend: auto, max_tokens: 1500}
+
+static_analysis: {tools: [cppcheck, flawfinder, semgrep], semgrep_config: p/c, max_findings: 15}
+
+experiment:
+  conditions: [A, B, C, D, Bp, Cs]
+  runs: 3
+  workers: 1                    # one GPU = one request at a time; more workers just queue
+  max_prompt_tokens: 5500       # approx tokens; leaves room in num_ctx for tokenizer differences + answer
+
+llm:
+  provider: ollama
+  model: qwen2.5-coder:7b       # ~4.7 GB, fits 6 GB VRAM with an 8K window
+  base_url: http://localhost:11434
+  num_ctx: 8192                 # Ollama's default window is small and it cuts long prompts silently
+  num_gpu: 99                   # put every layer on the GPU (Ollama's estimate otherwise leaves ~12% on CPU);
+                                # remove this line if check-llm reports a CUDA out-of-memory error
+  temperature: 0.7
+  max_tokens: 400
+  seed: 1234
+  json_mode: true
+  price_per_mtok_input: 0       # local = free; latency is reported instead
+  price_per_mtok_output: 0
+
+evaluation:
+  invalid_policy: negative
+  bootstrap: 2000
+  seed: 7
+  top_k_lines: 3
+  # use_runs: 1                 # uncomment to report run 0 only while runs 1-2 are still going
